@@ -14,12 +14,12 @@ The code repositories start **empty**. Nothing is built, not even a project skel
 
 | Repository | Role |
 | --- | --- |
-| [`hermes-proposals`](https://github.com/Batchuka/hermes-proposals) | proposals and their documents |
-| [`hermes-credit`](https://github.com/Batchuka/hermes-credit) | credit analysis |
-| [`hermes-contracts`](https://github.com/Batchuka/hermes-contracts) | contracts, installments and payments |
-| [`hermes-web`](https://github.com/Batchuka/hermes-web) | the screen |
+| [`hermes-proposals`](https://github.com/Batchuka/hermes-proposals) | proposals and their documents (Spring Boot) |
+| [`hermes-credit`](https://github.com/Batchuka/hermes-credit) | credit analysis (Spring Boot, planned to move to Python) |
+| [`hermes-contracts`](https://github.com/Batchuka/hermes-contracts) | contracts, installments and payments (Spring Boot) |
+| [`hermes-web`](https://github.com/Batchuka/hermes-web) | the screens of the internal teams (Angular) |
 | [`hermes-infra`](https://github.com/Batchuka/hermes-infra) | what the services need to run, locally and on AWS |
-| [`hermes-orchestrator`](https://github.com/Batchuka/hermes-orchestrator) | born only if the business ever needs one process across the services |
+| [`hermes-orchestrator`](https://github.com/Batchuka/hermes-orchestrator) | the process across the services, in Nest.js; empty until a use case asks for it |
 | [`spec-hermes`](https://github.com/Batchuka/spec-hermes) | this hub: use cases, book, ADRs, practice, workflow |
 
 The backlog is a story of **use cases** (UC-01, UC-02...), issues in this hub, written one at a time: the next one only when the previous one is closed. Where the story will probably go is in [`docs/direction.md`](docs/direction.md), as hypotheses, not requests. Implementation issues in the code repositories are created only when working on a use case shows they are needed. Everything is on the [Hermes project](https://github.com/users/Batchuka/projects/13). How I work is in [`WORKFLOW.md`](WORKFLOW.md).
@@ -41,6 +41,8 @@ flowchart LR
     web --> prop & cred & con
     prop & cred & con --> db
 ```
+
+The stack of each module, and what is exploration instead of a picture of my work at WM, is in [ADR 0004](docs/adr/0004-one-stack-per-module.md).
 
 The services do not know each other. The layer that connects them into one process (the orchestrator and the buses) is a later decision. It will be recorded in its own ADR and explained in the book.
 

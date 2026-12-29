@@ -10,11 +10,11 @@ Por isso o Hermes é uma **história de casos de uso**. A arquitetura final (mes
 
 O [Project](https://github.com/users/Batchuka/projects/13) tem o campo **Act**. Os atos são o rumo provável da história, escrito como hipótese em [`docs/direction.md`](docs/direction.md):
 
-1. **Cada setor pede a sua ferramenta**: serviços independentes, cada um com sua tela.
-2. **"Por que eu tenho que redigitar?"**: a primeira integração, ingênua; a coreografia nasce sozinha.
-3. **Um mestre**: o orquestrador nasce observador e vira mestre.
+1. **Cada setor pede a sua ferramenta**: serviços independentes, cada um com sua tela; no fim, login e papéis para os setores.
+2. **"Por que eu tenho que redigitar?"**: a primeira integração, ingênua, já no orquestrador.
+3. **Um mestre**: o orquestrador passa a guardar o estado de cada proposta.
 4. **O volume chega**: muitas propostas por dia.
-5. **Gente de fora**: login e papéis.
+5. **Gente de fora**: o portal do cliente.
 6. **Mostrar e entregar**: AWS, pipeline.
 
 **Os casos de uso não são escritos de antemão.** O próximo UC só é escrito quando o anterior fecha, a partir do que ele mostrou. Escrever 16 de uma vez virou roteiro: dois deles ficaram errados antes de chegar a vez deles. Se a história real for por outro caminho, muda o `direction.md`, não a história.
@@ -53,7 +53,7 @@ Os capítulos andam **em ordem, um por vez, no meu ritmo**, sem chats em paralel
 
 Modo híbrido:
 
-- **Eu digito a lógica que vou explicar**: Java em `src/` e TypeScript do Angular em `src/app/`. Para o Terraform, eu digito com guia.
+- **Eu digito a lógica que vou explicar**: Java em `src/`, TypeScript do Angular em `src/app/` e, quando nascerem, o Python, o Nest.js e o Next.js. Para o Terraform, eu digito com guia.
 - **O andaime também nasce numa issue.** `pom.xml`, `Dockerfile`, CI, `docker-compose` e afins só aparecem quando uma issue precisa deles. O Claude pode escrevê-los e commitá-los dentro dessa issue, se eu pedir. Ele também escreve toda a documentação deste hub.
 - **O Claude guia por versão**: "arquivo:linha hoje está assim → mude para → por quê (1 a 3 linhas)", e como conferir.
 - Toda issue começa numa **v0 ingênua**. Eu rodo, vejo quebrar, e cada versão seguinte corrige **uma** coisa que eu observei.
